@@ -1,7 +1,22 @@
 import EmbeddedSwiftUtilities
 
 public func url(_ string: String) -> String {
-  "url(\(string))"
+  // Keep clean unquoted URL tokens (including SVG presentation attribute `#id` refs)
+  // unquoted; quote and CSS-escape anything containing whitespace, quotes, parens,
+  // backslashes, control characters, or `<` so `url(...)` cannot be broken out of.
+  var needsQuoting = false
+  for byte in string.utf8 {
+    if byte <= 0x20 || byte == 0x7F || byte == 0x22 || byte == 0x27
+      || byte == 0x28 || byte == 0x29 || byte == 0x5C || byte == 0x3C
+    {
+      needsQuoting = true
+      break
+    }
+  }
+  if needsQuoting {
+    return "url(\"\(cssEscapeString(string))\")"
+  }
+  return "url(\(string))"
 }
 
 public func calc(_ string: String) -> CSS.LengthPercentage {

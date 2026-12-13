@@ -41,7 +41,7 @@ extension CSS {
       position: BoxShadowPosition? = nil
     ) {
       var res = ""
-      if let pos = position, pos == .inset {
+      if case .inset = position {
         res += "inset "
       }
       res += "\(offsetX.value) \(offsetY.value)"

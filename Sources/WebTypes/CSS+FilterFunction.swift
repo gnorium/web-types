@@ -1,6 +1,4 @@
-#if CLIENT
-  import EmbeddedSwiftUtilities
-#endif
+import EmbeddedSwiftUtilities
 
 extension CSS {
   public enum FilterFunction: Sendable {
@@ -39,7 +37,7 @@ extension CSS {
       case .saturate(let filter):
         return filter.value
       case .url(let value):
-        return "url(\(value))"
+        return WebTypes.url(value)
       }
     }
 
