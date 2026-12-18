@@ -222,6 +222,25 @@ public func svh(_ double: Double) -> CSS.Length {
   #endif
 }
 
+/// Container query inline size (`1cqi` = 1% of the nearest inline-size query container).
+public func cqi(_ int: Int) -> CSS.Length {
+  #if SERVER
+    return CSS.Length("\(int)cqi")
+  #endif
+  #if CLIENT
+    return CSS.Length("\(intToString(int))cqi")
+  #endif
+}
+
+public func cqi(_ double: Double) -> CSS.Length {
+  #if SERVER
+    return CSS.Length("\(doubleToString(double))cqi")
+  #endif
+  #if CLIENT
+    return CSS.Length("\(doubleToString(double))cqi")
+  #endif
+}
+
 public func fr(_ int: Int) -> CSS.Length {
   #if SERVER
     return CSS.Length("\(int)fr")
